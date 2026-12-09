@@ -23,7 +23,7 @@
     "@jest/globals": "30.5.2",
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/inspector": "2.16.0",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@stylistic/eslint-plugin": "6.0.1",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.7",
