@@ -177,7 +177,7 @@ Always run both test suites when making changes.
 - TypeScript with strict type checking
 - ESLint for code quality
 - Prettier for formatting
-- Husky for pre-commit hooks
+- A pre-commit hook in `.githooks/` that formats and lints staged files (enable it with `git config include.path ../.githooks.gitconfig`)
 - Jest for unit testing
 - Playwright for integration testing
 
