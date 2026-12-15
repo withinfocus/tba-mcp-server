@@ -171,6 +171,23 @@ jobs:
             exit 1
           fi
 
+      # npm can take several minutes to serve a new version after accepting
+      # it. The MCP Registry checks npm for the version, and the plugin runs
+      # it with npx once the latest tag moves, so wait here before both.
+      - name: Wait for npm to serve the release
+        run: |
+          PKG_NAME=$(jq -r .name package.json)
+          for attempt in $(seq 1 45); do
+            if npm view "${PKG_NAME}@${_PKG_VERSION}" version --prefer-online >/dev/null 2>&1; then
+              echo "✓ npm serves ${PKG_NAME}@${_PKG_VERSION}"
+              exit 0
+            fi
+            echo "Waiting for npm to serve ${PKG_NAME}@${_PKG_VERSION} (attempt ${attempt})"
+            sleep 20
+          done
+          echo "✗ npm did not serve ${PKG_NAME}@${_PKG_VERSION} within 15 minutes"
+          exit 1
+
       - name: Update deployment status (success)
         if: ${{ success() }}
         uses: chrnorm/deployment-status@6df8d036fd2fee9eb82936733953da1f8382b41e # v2.0.4
