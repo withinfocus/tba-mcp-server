@@ -80,6 +80,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -o pipefail
           if pnpm publish --access public --no-git-checks 2>&1 | tee publish.log; then
             echo "✓ Successfully published to GitHub Package Registry"
           elif grep -q "cannot publish over the previously published versions" publish.log || grep -q "You cannot publish over the previously published versions" publish.log || grep -q "version already exists" publish.log; then
@@ -159,6 +160,7 @@ jobs:
       # id-token: write permission; no static token is involved.
       - name: Publish to NPM
         run: |
+          set -o pipefail
           if pnpm publish --access public --no-git-checks 2>&1 | tee publish.log; then
             echo "✓ Successfully published to NPM"
           elif grep -q "cannot publish over the previously published versions" publish.log || grep -q "You cannot publish over the previously published versions" publish.log || grep -q "version already exists" publish.log; then
@@ -220,6 +222,7 @@ jobs:
         run: |
           docker pull "${{ env._IMAGE_NAME }}:${{ env._RELEASE_TAG }}"
           docker tag "${{ env._IMAGE_NAME }}:${{ env._RELEASE_TAG }}" "${{ env._IMAGE_NAME }}:latest"
+          set -o pipefail
           if docker push "${{ env._IMAGE_NAME }}:latest" 2>&1 | tee push.log; then
             echo "✓ Successfully pushed Docker image to GHCR"
           elif grep -q "already exists" push.log || grep -q "already pushed" push.log; then
@@ -291,6 +294,7 @@ jobs:
 
       - name: Publish to MCP registry
         run: |
+          set -o pipefail
           if ./mcp-publisher publish 2>&1 | tee publish.log; then
             echo "✓ Successfully published to MCP registry"
           elif grep -q "already exists" publish.log || grep -q "already published" publish.log || grep -q "duplicate" publish.log; then
