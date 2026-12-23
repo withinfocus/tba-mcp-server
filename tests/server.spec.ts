@@ -1,4 +1,4 @@
-import { describe, it, expect } from '@jest/globals';
+import { describe, it, expect } from 'vitest';
 import { McpServer } from '@modelcontextprotocol/server';
 import { createServer, SERVER_NAME } from '../src/server.js';
 import { connectInMemoryClient } from './in-memory-client.js';

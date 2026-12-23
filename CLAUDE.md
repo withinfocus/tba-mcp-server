@@ -90,24 +90,24 @@ Tests are organized to mirror the source structure:
 
 - `package.json` - Project configuration and dependencies
 - `tsconfig.json` - TypeScript configuration
-- `eslint.config.js` - ESLint rules
-- `jest.config.js` - Jest test configuration (looks for `*.spec.ts` files)
+- `.oxlintrc.json` - Oxlint rules
+- `vitest.config.ts` - Vitest test configuration (looks for `*.spec.ts` files)
 - `playwright.config.ts` - Playwright integration test configuration
 
 ## Code Standards
 
 - TypeScript with strict type checking
-- ESLint for code quality
+- Oxlint for code quality
 - Prettier for formatting
 - Husky for pre-commit hooks
-- Jest for unit testing
+- Vitest for unit testing
 - Playwright for integration testing
 
 ## Testing Requirements
 
 Two types of tests exist that should both be run:
 
-### Unit Tests (Jest)
+### Unit Tests (Vitest)
 
 ```bash
 pnpm test                 # Run unit tests
@@ -159,9 +159,10 @@ The integration tests require:
 
 ```bash
 pnpm run build                    # Build TypeScript to dist/
-pnpm run lint                     # Run ESLint and Prettier
+pnpm run lint                     # Run Oxlint and Prettier
 pnpm run lint:fix                 # Auto-fix linting issues
-pnpm test                         # Run Jest unit tests
+pnpm run typecheck                # Type-check the source and tests
+pnpm test                         # Run Vitest unit tests
 pnpm run test:watch               # Run tests in watch mode
 pnpm run test:integration         # Run Playwright integration tests
 pnpm run test:all                 # Run all tests (unit + integration)

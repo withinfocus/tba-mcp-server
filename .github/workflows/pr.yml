@@ -122,6 +122,36 @@ jobs:
             echo "ℹ️ No MegaLinter changes to commit"
           fi
 
+      - name: Get Node version
+        if: ${{ !cancelled() }}
+        id: retrieve-node-version
+        run: |
+          NODE_NVMRC=$(cat .nvmrc)
+          NODE_VERSION=${NODE_NVMRC/v/''}
+          echo "node_version=$NODE_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Set up pnpm
+        if: ${{ !cancelled() }}
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node.js
+        if: ${{ !cancelled() }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ steps.retrieve-node-version.outputs.node_version }}
+
+      - name: Install dependencies
+        if: ${{ !cancelled() }}
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Run Oxlint
+        if: ${{ !cancelled() }}
+        run: pnpm exec oxlint --format=github
+
+      - name: Check types
+        if: ${{ !cancelled() }}
+        run: pnpm run typecheck
+
   build:
     name: Build
     runs-on: ubuntu-latest

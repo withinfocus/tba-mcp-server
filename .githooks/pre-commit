@@ -11,7 +11,7 @@ echo "$staged" | xargs pnpm exec prettier --cache --write --ignore-unknown
 ts_staged=$(echo "$staged" | grep '\.ts$')
 
 if [ -n "$ts_staged" ]; then
-    echo "$ts_staged" | xargs pnpm exec eslint --cache --cache-strategy content --fix
+    echo "$ts_staged" | xargs pnpm exec oxlint --fix
 fi
 
 echo "$staged" | xargs git add

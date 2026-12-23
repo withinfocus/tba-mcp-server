@@ -9,7 +9,6 @@ test-summary
 docs
 tests
 .env
-.eslintcache
 junit.xml
 *.md
 !skills/**
