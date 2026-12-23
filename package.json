@@ -22,7 +22,7 @@
     "@modelcontextprotocol/client": "2.6.0",
     "@modelcontextprotocol/inspector": "2.20.0",
     "@playwright/test": "1.66.1",
-    "@types/node": "26.6.7",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "oxlint": "1.99.0",
     "prettier": "3.10.3",
