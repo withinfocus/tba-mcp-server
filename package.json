@@ -19,22 +19,15 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "@jest/globals": "30.5.2",
     "@modelcontextprotocol/client": "2.6.0",
     "@modelcontextprotocol/inspector": "2.20.0",
     "@playwright/test": "1.66.1",
-    "@stylistic/eslint-plugin": "6.1.0",
-    "@types/jest": "30.0.0",
     "@types/node": "26.6.7",
-    "eslint": "10.17.0",
-    "globals": "17.15.1",
-    "jest": "30.5.2",
-    "jest-junit": "17.0.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxlint": "1.99.0",
     "prettier": "3.10.3",
-    "ts-jest": "29.4.15",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.23.0",
   "bin": {
@@ -45,14 +38,15 @@
     "skills"
   ],
   "scripts": {
-    "lint": "eslint . --cache --cache-strategy content && prettier --check .",
-    "lint:fix": "eslint . --cache --cache-strategy content --fix",
+    "lint": "oxlint && prettier --check .",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit -p tests/tsconfig.json",
     "build": "tsc && shx chmod +x dist/*.js",
     "skills:sync": "node scripts/sync-skills.mjs",
     "inspect": "mcp-inspector node dist/index.js",
-    "test": "jest --silent",
-    "test:watch": "jest --watch",
-    "test:unit": "jest --silent",
+    "test": "vitest run --silent",
+    "test:watch": "vitest",
+    "test:unit": "vitest run --silent",
     "test:integration": "playwright test",
     "test:integration:ui": "playwright test --ui",
     "test:integration:debug": "playwright test --debug",

@@ -6,16 +6,17 @@ import {
   afterAll,
   beforeEach,
   afterEach,
-  jest,
-} from '@jest/globals';
+  vi,
+  type MockedFunction,
+} from 'vitest';
 import type { Client } from '@modelcontextprotocol/client';
 import { executeTool } from '../src/handlers.js';
 import { tools } from '../src/tools.js';
 import { connectInMemoryClient } from './in-memory-client.js';
 
-global.fetch = jest.fn() as jest.MockedFunction<typeof fetch>;
+global.fetch = vi.fn() as MockedFunction<typeof fetch>;
 
-const mockFetch = fetch as jest.MockedFunction<typeof fetch>;
+const mockFetch = fetch as MockedFunction<typeof fetch>;
 
 type TextResult = {
   content: Array<{ type: string; text: string }>;
@@ -43,7 +44,7 @@ describe('Handler functions', () => {
   });
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     process.env['TBA_API_KEY'] = 'test-api-key';
   });
 

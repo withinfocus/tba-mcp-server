@@ -58,22 +58,10 @@ updates:
       mcp:
         patterns:
           - "@modelcontextprotocol/*"
-      eslint:
+      vitest:
         patterns:
-          - "eslint"
-          - "eslint-*"
-          - "@eslint/*"
-          - "@stylistic/*"
-          - "typescript-eslint"
-          # Only consumed by eslint.config.js.
-          - "globals"
-      jest:
-        patterns:
-          - "jest"
-          - "jest-*"
-          - "@jest/*"
-          - "@types/jest"
-          - "ts-jest"
+          - "vitest"
+          - "@vitest/*"
       playwright:
         patterns:
           - "playwright"
@@ -84,8 +72,8 @@ updates:
           - "@types/node"
       # Everything left over, one PR per dependency type. Majors are excluded
       # so an unrelated breaking change never blocks a batch of routine bumps.
-      # Prettier lands here rather than in the eslint group: nothing pins the
-      # two together, so there is no lockstep to preserve.
+      # Prettier and Oxlint land here: nothing pins the two together, so there
+      # is no lockstep to preserve.
       development-dependencies:
         dependency-type: "development"
         patterns: ["*"]

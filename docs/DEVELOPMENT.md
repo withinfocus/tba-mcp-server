@@ -7,7 +7,7 @@ Building, testing, and contributing to the TBA MCP Server.
 - [Development Setup](#development-setup)
 - [Building](#building)
 - [Testing](#testing)
-  - [Unit Tests](#unit-tests-jest)
+  - [Unit Tests](#unit-tests-vitest)
   - [Integration Tests](#integration-tests-playwright)
   - [All Tests](#all-tests)
 - [Linting](#linting)
@@ -46,7 +46,7 @@ which compiles TypeScript from `src/` to JavaScript in `dist/`.
 
 ## Testing
 
-### Unit Tests (Jest)
+### Unit Tests (Vitest)
 
 ```bash
 pnpm test                 # Run unit tests once
@@ -99,7 +99,7 @@ pnpm run lint:fix         # Auto-fix linting issues
 
 The project uses:
 
-- **ESLint** for code quality
+- **Oxlint** for code quality
 - **Prettier** for code formatting
 - **Husky** for pre-commit hooks
 
@@ -220,7 +220,7 @@ git push origin feature/your-feature-name
 ### Code Standards
 
 - TypeScript with strict type checking
-- ESLint for code quality
+- Oxlint for code quality
 - Prettier for formatting
 - Comprehensive test coverage (unit + integration)
 - Clear, descriptive commit messages
